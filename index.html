@@ -12,7 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&amp;display=swap" rel="stylesheet"/>
 <link href="css/main.css" rel="stylesheet">
 <link href="css/responsive.css" rel="stylesheet">
-</link></link></head>
+<link href="css/about-pages.css" rel="stylesheet"/>
+<link rel="icon" href="assets/favicon/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png"/>
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png"/>
+<link rel="manifest" href="assets/favicon/site.webmanifest"/>
+</head>
 <body>
 <div class="site-shell">
 <header class="site-header" data-theme="dark">
@@ -24,6 +30,7 @@
 </picture>
 </a>
 <nav aria-label="Primary" class="desktop-nav">
+<a href="#top" data-i18n="nav.home">HOME</a>
 <a data-i18n="nav.about" href="#about">ABOUT</a>
 <a data-i18n="nav.films" href="#films">FILMS</a>
 <a data-i18n="nav.availability" href="#availability">AVAILABILITY</a>
@@ -38,6 +45,7 @@
 <div aria-hidden="true" class="mobile-menu" id="mobile-menu">
 <div class="mobile-menu__inner">
 <nav aria-label="Mobile">
+<a href="#top" data-i18n="nav.home">HOME</a>
 <a data-i18n="nav.about" href="#about">ABOUT</a>
 <a data-i18n="nav.films" href="#films">FILMS</a>
 <a data-i18n="nav.availability" href="#availability">AVAILABILITY</a>
@@ -55,7 +63,7 @@
 <span data-i18n="hero.fallback">SHOWREEL PLACEHOLDER</span>
 </div>
 <video autoplay="" class="hero-video" data-hero-video="" loop="" muted="" playsinline="" preload="metadata">
-<source src="assets/videos/Nikola & Jovana trailer2.mp4" type="video/mp4">
+<source src="assets/videos/Nikola &amp; Jovana trailer2.mp4" type="video/mp4">
 </source></video>
 <div class="hero-overlay"></div>
 </div>
@@ -74,20 +82,19 @@
 <div aria-hidden="true" class="hero-end"></div>
 </section>
 <div class="editorial-page">
-<section class="section section--about page-pad" id="about">
+<section class="section section--about page-pad home-about-teaser" id="about">
 <div class="section-grid section-grid--about">
 <div class="about-copy reveal">
 <p class="eyebrow" data-i18n="about.label">BEHIND THE CAMERA</p>
 <h2 class="display section-title" data-i18n="about.heading">HI, I'M LAZAR.</h2>
-<p class="lede" data-i18n="about.lede">I don't want your wedding to become a collection of beautiful shots with nothing holding them together.</p>
+<p class="lede" data-i18n="about.lede">I make wedding films that feel like the people in them — honest, cinematic and deeply personal.</p>
 <div class="body-copy">
-<p data-i18n="about.body1">For the past four years, I’ve been filming weddings with a documentary mindset and a cinematic eye. After working with photographers and agencies, I found the kind of work I wanted to make under my own name: films built around real moments, real voices and the feeling of the day.</p>
-<p data-i18n="about.body2">I keep the number of weddings intentionally limited so I can stay close to every story — before, during and after the day. Based in Novi Sad and originally from Prijedor, I’ve filmed across Serbia, Bosnia and Herzegovina and Greece, and I’m open to stories wherever they take me.</p>
+<p data-i18n="about.body1">For around four years, I've brought real moments, voices and emotions together into stories worth returning to.</p>
 </div>
+<a class="about-story-link" href="about.html"><span data-i18n="story.discover">DISCOVER MY STORY</span><span aria-hidden="true">↗</span></a>
 </div>
 <figure class="about-media reveal">
-<img alt="Lazar Čanković" src="assets/images/CankovicPhoto.jpeg"/>
-<figcaption data-i18n="about.placeholder">PORTRAIT / BTS PLACEHOLDER</figcaption>
+<img alt="Lazar working with a film camera on set" src="assets/images/lazar-behind-camera.webp" loading="lazy" decoding="async"/>
 </figure>
 </div>
 </section>
@@ -140,7 +147,7 @@
 <button aria-label="Open Andrea and Božidar film" class="film-open" type="button">
 <div class="film-media">
 <video data-film-preview="" loop="" muted="" playsinline="" poster="assets/images/film-01.svg" preload="metadata">
-<source src="assets/videos/Andrea & Bozidar trailer2.mp4" type="video/mp4"/>
+<source src="assets/videos/Andrea &amp; Bozidar trailer2.mp4" type="video/mp4"/>
 </video>
 <img alt="" class="film-poster" src="assets/images/film-01.svg"/>
 <span class="film-play" data-i18n="films.watch">WATCH FILM</span>
@@ -172,7 +179,7 @@
 <button aria-label="Open Daniela and Slavko film" class="film-open" type="button">
 <div class="film-media">
 <video data-film-preview="" loop="" muted="" playsinline="" poster="assets/images/film-03.svg" preload="metadata">
-<source src="assets/videos/Daniela & Slavko documentary2.mp4" type="video/mp4"/>
+<source src="assets/videos/Daniela &amp; Slavko documentary2.mp4" type="video/mp4"/>
 </video>
 <img alt="" class="film-poster" src="assets/images/film-03.svg"/>
 <span class="film-play" data-i18n="films.watch">WATCH FILM</span>
@@ -187,10 +194,9 @@
 <article class="film-project film-project--offset film-project--offset-right reveal" data-film="bw-film">
 <button aria-label="Open B and W film" class="film-open" type="button">
 <div class="film-media">
-<video data-film-preview="" loop="" muted="" playsinline="" poster="assets/images/film-04.svg" preload="metadata">
-<source src="assets/videos/video b&w.mov" type="video/mp4"/>
+<video data-film-preview="" loop="" muted="" playsinline="" preload="metadata">
+<source src="assets/videos/video b&amp;w.mov" type="video/mp4"/>
 </video>
-<img alt="" class="film-poster" src="assets/images/film-04.svg"/>
 <span class="film-play" data-i18n="films.watch">WATCH FILM</span>
 </div>
 <div class="film-meta">
@@ -210,17 +216,17 @@
 <article class="testimonial is-active">
 <p class="testimonial-placeholder" data-i18n="testimonials.placeholder">TESTIMONIAL PLACEHOLDER</p>
 <blockquote class="display" data-i18n="testimonials.1.quote">From the first conversation, everything felt calm and natural. On the wedding day we barely noticed the cameras, and the film brought the atmosphere back exactly as we remember it.</blockquote>
-<footer>— <span data-i18n="testimonials.1.meta">PLACEHOLDER REVIEW</span></footer>
+<footer>— <span data-i18n="testimonials.1.meta">COUPLE NAME · LOCATION · YEAR</span></footer>
 </article>
 <article class="testimonial">
 <p class="testimonial-placeholder" data-i18n="testimonials.placeholder">TESTIMONIAL PLACEHOLDER</p>
 <blockquote class="display" data-i18n="testimonials.2.quote">Nothing felt forced or staged. The film feels like us, and the small moments we had forgotten made us want to watch it again immediately.</blockquote>
-<footer>— <span data-i18n="testimonials.2.meta">PLACEHOLDER REVIEW</span></footer>
+<footer>— <span data-i18n="testimonials.2.meta">COUPLE NAME · LOCATION · YEAR</span></footer>
 </article>
 <article class="testimonial">
 <p class="testimonial-placeholder" data-i18n="testimonials.placeholder">TESTIMONIAL PLACEHOLDER</p>
-<blockquote class="display" data-i18n="testimonials.3.quote">The voices, music and real moments made the film feel personal from beginning to end. It brought us straight back to the day.</blockquote>
-<footer>— <span data-i18n="testimonials.3.meta">PLACEHOLDER REVIEW</span></footer>
+<blockquote class="display" data-i18n="testimonials.3.quote">No invented testimonials are used in development. Replace this copy with a real client quote before launch.</blockquote>
+<footer>— <span data-i18n="testimonials.3.meta">COUPLE NAME · LOCATION · YEAR</span></footer>
 </article>
 <div aria-label="Testimonial navigation" class="testimonial-controls">
 <button aria-label="Previous testimonial" data-testimonial-prev="" type="button">←</button>
@@ -325,7 +331,7 @@
 <p data-i18n="footer.role">WEDDING FILMMAKER</p>
 </div>
 <div class="site-footer__center">
-<a aria-label="Instagram" href="#">Instagram</a>
+<a aria-label="Instagram" href="https://www.instagram.com/cankovicwedfilms/">Instagram</a>
 </div>
 <div class="site-footer__end">
 <button aria-label="Switch language" class="language-toggle light" data-lang-toggle="" type="button">
@@ -353,6 +359,7 @@
 <script src="js/calendar.js"></script>
 <script src="js/video.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/about-pages.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
