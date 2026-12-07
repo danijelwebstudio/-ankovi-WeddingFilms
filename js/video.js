@@ -3,9 +3,8 @@
 
   // CWF video stability patch — no cutting, seeking or timed restarting of films.
   // Play only one portfolio preview at a time to avoid simultaneous large downloads.
-  const ENTER_RATIO = 0.22;
-  const KEEP_RATIO = 0.10;
-  const SWITCH_ADVANTAGE = 0.22;
+  const KEEP_RATIO = 0.10; // Hero threshold only.
+  const PREVIEW_VISIBLE_RATIO = 0.025; // Same early activation on desktop and mobile.
 
   let lastFocused = null;
   let activeProject = null;
@@ -85,6 +84,8 @@
     const modalVideo = modal?.querySelector('.film-modal__video');
     const mediaFor = project => project.querySelector('.film-media') || project;
     let scheduled = false;
+    let lastScrollY = window.scrollY;
+    let scrollDirection = 1;
 
     const saveData = navigator.connection?.saveData === true;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
@@ -100,26 +101,22 @@
     }
 
     function pickActiveProject() {
-      let best = null;
-      let bestRatio = ENTER_RATIO;
-      for (const project of projects) {
-        const ratio = visibleFraction(mediaFor(project));
-        if (ratio >= bestRatio) {
-          bestRatio = ratio;
-          best = project;
-        }
-      }
-      if (activeProject) {
-        const currentRatio = visibleFraction(mediaFor(activeProject));
-        // Hysteresis prevents rapid sound/video switching at card boundaries.
-        if (currentRatio >= KEEP_RATIO && (!best || bestRatio - currentRatio < SWITCH_ADVANTAGE)) {
-          return activeProject;
-        }
-      }
-      return best;
+      // The next film starts as soon as a visible part of its frame enters
+      // the viewport — on DESKTOP and MOBILE. Only one preview may play.
+      // Scroll direction picks the incoming film when two cards overlap.
+      const visible = projects.filter(project =>
+        visibleFraction(mediaFor(project)) >= PREVIEW_VISIBLE_RATIO
+      );
+      if (!visible.length) return null;
+      return scrollDirection >= 0 ? visible[visible.length - 1] : visible[0];
     }
 
     updateVisiblePlayback = () => {
+      const currentY = window.scrollY;
+      if (Math.abs(currentY - lastScrollY) > 2) {
+        scrollDirection = currentY > lastScrollY ? 1 : -1;
+        lastScrollY = currentY;
+      }
       const blocked = document.hidden || modal?.classList.contains('is-open');
       if (blocked) {
         pauseAllBackground();
@@ -131,7 +128,7 @@
         // Honor a manually started preview without automatically starting others.
         heroVideo?.pause();
         for (const project of projects) {
-          if (project === activeProject && visibleFraction(mediaFor(project)) >= KEEP_RATIO) continue;
+          if (project === activeProject && visibleFraction(mediaFor(project)) >= PREVIEW_VISIBLE_RATIO) continue;
           project.querySelector('[data-film-preview]')?.pause();
           mutePreview(project);
           if (project === activeProject) activeProject = null;
@@ -193,7 +190,7 @@
         // Guard against a delayed play() finally starting after a user has
         // already scrolled to a different film (the reported audio bug).
         if (document.hidden || modal?.classList.contains('is-open') ||
-            activeProject !== project || visibleFraction(media) < KEEP_RATIO) {
+            activeProject !== project || visibleFraction(media) < PREVIEW_VISIBLE_RATIO) {
           video.pause();
           mutePreview(project);
           return;
@@ -227,6 +224,25 @@
         });
       });
     });
+
+    // Pre-fetch only metadata for an upcoming film shortly before it becomes
+    // visible. Full originals and their playback positions are untouched.
+    if ('IntersectionObserver' in window) {
+      const warmup = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const video = entry.target.querySelector('[data-film-preview]');
+          if (!video || video.dataset.cwfPrewarmed === 'true') continue;
+          video.dataset.cwfPrewarmed = 'true';
+          if (video.readyState === 0 && !video._cwfPlayPending && video.paused) {
+            video.preload = 'metadata';
+            video.load();
+          }
+          warmup.unobserve(entry.target);
+        }
+      }, { rootMargin: '260px 0px 260px 0px', threshold: 0 });
+      projects.forEach(project => warmup.observe(mediaFor(project)));
+    }
 
     if (heroVideo) {
       heroVideo.muted = true;
@@ -304,7 +320,7 @@
     // motion and CSS transforms that can lag between intersection callbacks.
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(scheduleUpdate, {
-        threshold: [0, KEEP_RATIO, ENTER_RATIO, 0.5, 1]
+        threshold: [0, PREVIEW_VISIBLE_RATIO, KEEP_RATIO, 0.5, 1]
       });
       if (heroTarget) observer.observe(heroTarget);
       projects.forEach(project => observer.observe(mediaFor(project)));
