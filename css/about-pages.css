@@ -338,3 +338,154 @@ body.story-page { background: var(--color-light); }
     pointer-events: auto;
   }
 }
+
+
+/* DECEMBER 09 2026 — client-approved visual refinement.
+   Only presentation rules; no video playback, booking or menus changed. */
+
+/* Keep the Hero typography aligned and smaller so the footage remains dominant. */
+body .hero-stage .hero-title {
+  max-width: 54rem;
+  font-size: clamp(2.75rem, 4.65vw, 4.9rem);
+  line-height: .97;
+  text-align: left;
+  letter-spacing: -.04em;
+}
+body .hero-stage .hero-title__line--offset { margin-left: 0; }
+
+/* Subtle underline instead of the previous sliding/growing Story link. */
+.home-about-teaser .about-story-link {
+  position: relative;
+  gap: clamp(16px, 3vw, 42px);
+  border-bottom: 0;
+  color: inherit;
+  transition: none;
+}
+.home-about-teaser .about-story-link::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background: currentColor;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .28s var(--ease);
+}
+.home-about-teaser .about-story-link:hover,
+.home-about-teaser .about-story-link:focus-visible {
+  color: inherit;
+  gap: clamp(16px, 3vw, 42px);
+}
+.home-about-teaser .about-story-link:hover::after,
+.home-about-teaser .about-story-link:focus-visible::after { transform: scaleX(1); }
+
+/* One supplied Lazar portrait in each page, no frame or visual decoration. */
+.home-about-teaser .about-media { max-width: 450px; overflow: visible; }
+.home-about-teaser .about-media img {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 27%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.story-page .story-hero-image { max-width: 370px; }
+.story-page .story-hero-image img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 27%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* The biography now has text-only editorial columns — no second photo. */
+.story-page .story-biography {
+  display: block;
+  padding-top: clamp(70px, 8vw, 130px);
+}
+.story-page .story-biography-content {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(50px, 8vw, 145px);
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.story-page .story-biography-copy { margin-top: 0; }
+
+/* Wedding film names should support the footage, not dominate it. */
+.section--films .film-meta h3 {
+  font-size: clamp(2.1rem, 3.35vw, 3.95rem);
+  line-height: 1.02;
+  overflow-wrap: normal;
+}
+@media (min-width: 981px) {
+  .section--films .film-project[data-film="bw-film"] .film-meta h3 {
+    font-size: clamp(2.65rem, 4.1vw, 4.8rem);
+  }
+}
+
+@media (max-width: 860px) {
+  body .hero-stage .hero-title { font-size: clamp(2.65rem, 6.7vw, 4.35rem); }
+  .story-page .story-biography-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 660px;
+  }
+}
+@media (max-width: 720px) {
+  .story-page .story-biography-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .story-page .story-biography-heading { order: 0; }
+  .story-page .story-biography-copy { order: 1; margin-top: 0; }
+  .story-page .story-hero-image { width: min(72vw, 315px); }
+}
+@media (max-width: 620px) {
+  body .hero-stage .hero-title {
+    max-width: 100%;
+    font-size: clamp(2rem, 8.6vw, 3rem);
+    line-height: .99;
+    letter-spacing: -.035em;
+  }
+  .hero-cta { margin-top: 1.65rem; }
+  .section-title { font-size: clamp(2.45rem, 9vw, 3.55rem); line-height: 1.02; }
+  .home-about-teaser .about-copy .section-title {
+    font-size: clamp(2.5rem, 8.8vw, 3.4rem);
+    line-height: 1.03;
+  }
+  .process-item h3 { font-size: clamp(2.05rem, 7.7vw, 2.8rem); }
+  .section--films .film-meta h3 {
+    font-size: clamp(1.85rem, 7.6vw, 2.7rem);
+    line-height: 1.06;
+  }
+  .story-page .story-hero-title {
+    font-size: clamp(2.45rem, 8.7vw, 3.45rem);
+    line-height: 1.03;
+  }
+  .story-page .story-biography-heading h2 {
+    font-size: clamp(2.4rem, 8.2vw, 3.4rem);
+    line-height: 1.04;
+  }
+  .story-page .story-close h2 {
+    font-size: clamp(2.5rem, 8.7vw, 3.5rem);
+    line-height: 1.02;
+  }
+  .home-about-teaser .about-media {
+    width: min(78vw, 330px);
+    max-width: none;
+    margin: 12px auto 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-about-teaser .about-story-link::after { transition: none; }
+}
